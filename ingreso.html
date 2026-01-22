@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recetario - Ingresar Receta</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+
+<body class="ingreso-page">
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo"><a href="index.html" style="text-decoration: none; color: inherit;">Recetario</a></div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                </ul>
+            </nav>
+            <a href="index.html" class="btn-ingreso" style="background-color: var(--primary-color);">Volver</a>
+        </div>
+    </header>
+
+    <div class="container">
+        <header class="header">
+            <h1>Ingresar Receta</h1>
+        </header>
+
+        <form id="recipeForm">
+            <!-- Título -->
+            <div class="form-group">
+                <label for="recipeTitle">Título de la receta</label>
+                <div class="form-control-content">
+                    <input type="text" id="recipeTitle" placeholder="Ej: Pastel de Choclo" required>
+                    <span id="titleError" class="error-text"
+                        style="color: var(--error-color); font-size: 0.8rem;"></span>
+                </div>
+            </div>
+
+            <!-- Tipo de Receta -->
+            <div class="form-group" id="typeGroup">
+                <label>Tipo de receta</label>
+                <div class="form-control-content">
+                    <div class="input-with-action">
+                        <!-- Custom Select -->
+                        <div id="customTypeSelect" class="custom-select-wrapper">
+                            <div class="custom-select-trigger">
+                                <span id="customSelectValue">Seleccione un tipo</span>
+                                <div class="arrow"></div>
+                            </div>
+                            <div class="custom-options">
+                                <!-- Options filled by JS -->
+                            </div>
+                        </div>
+
+                        <!-- Add New Type Input (hidden by default) -->
+                        <input type="text" id="recipeTypeInput" class="hidden" placeholder="Nuevo tipo...">
+
+                        <button type="button" id="addNewTypeBtn" class="btn-secondary hidden">Agregar</button>
+                        <button type="button" id="toggleTypeBtn" class="btn-secondary">Añadir</button>
+                    </div>
+                    <span id="typeError" class="error-text"
+                        style="color: var(--error-color); font-size: 0.8rem;"></span>
+                </div>
+            </div>
+
+            <!-- Etiquetas (Tags) -->
+            <div class="form-group">
+                <label for="tagInput">Etiquetas</label>
+                <div class="form-control-content">
+                    <div class="input-with-action">
+                        <input type="text" id="tagInput" placeholder="Ej: Vegano, Postre...">
+                        <button type="button" id="addTagBtn" class="btn-secondary">Agregar</button>
+                    </div>
+                    <div id="tagsContainer" class="tags-container"></div>
+                    <span id="tagError" class="error-text" style="color: var(--error-color); font-size: 0.8rem;"></span>
+                </div>
+            </div>
+
+            <!-- Información General -->
+            <div class="form-group">
+                <label for="prepTime">Tiempo de Prep. (min)</label>
+                <input type="number" id="prepTime" min="1" placeholder="Ej: 45">
+            </div>
+
+            <div class="form-group">
+                <label for="difficulty">Dificultad</label>
+                <select id="difficulty">
+                    <option value="Muy facil">Muy fácil</option>
+                    <option value="Facil">Fácil</option>
+                    <option value="Medio">Media</option>
+                    <option value="Dificil">Difícil</option>
+                    <option value="Muy dificil">Muy difícil</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="servings">Porciones</label>
+                <input type="number" id="servings" min="1" placeholder="Ej: 4">
+            </div>
+
+            <!-- Ingredientes -->
+            <div class="form-group">
+                <label for="ingredientInput">Ingredientes</label>
+                <div class="form-control-content">
+                    <div class="input-with-action">
+                        <input type="text" id="ingredientInput" placeholder="Ej: 2 tazas de harina">
+                        <button type="button" id="addIngredientBtn" class="btn-secondary">Agregar</button>
+                    </div>
+                    <ul id="ingredientsList" class="dynamic-list ingredients-list"></ul>
+                    <span id="ingredientError" class="error-text"
+                        style="color: var(--error-color); font-size: 0.8rem;"></span>
+                </div>
+            </div>
+
+            <!-- Instrucciones -->
+            <div class="form-group">
+                <label for="instructionInput">Instrucciones</label>
+                <div class="form-control-content">
+                    <div class="input-with-action">
+                        <input type="text" id="instructionInput" placeholder="Ingrese las instrucciones">
+                        <button type="button" id="addInstructionBtn" class="btn-secondary">Agregar</button>
+                    </div>
+                    <ol id="instructionsList" class="dynamic-list instructions-list"></ol>
+                    <span id="instructionError" class="error-text"
+                        style="color: var(--error-color); font-size: 0.8rem;"></span>
+                </div>
+            </div>
+
+            <!-- Notas e Imagen -->
+            <div class="form-group">
+                <label for="notes">Notas adicionales</label>
+                <textarea id="notes" placeholder="Algún consejo o detalle extra..."></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="mediaUrl">Multimedia (Imágenes y Videos)</label>
+                <div class="form-control-content">
+                    <div class="input-with-action">
+                        <input type="url" id="mediaUrl" placeholder="https://ejemplo.com/imagen.jpg o video.mp4">
+                        <button type="button" id="addMediaBtn" class="btn-secondary">Añadir</button>
+                    </div>
+                    <div id="mediaList" class="media-preview-grid"></div>
+                </div>
+                <!-- Hidden input to maintain compatibility if needed, though we will prioritize 'media' column -->
+                <input type="hidden" id="imageUrl"> 
+            </div>
+
+            <button type="submit" class="btn-primary">Guardar Receta</button>
+        </form>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

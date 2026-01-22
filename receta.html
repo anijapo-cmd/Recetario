@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recetario - Detalle de Receta</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+
+<body class="home-page">
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo"><a href="index.html" style="text-decoration: none; color: inherit;">Recetario</a></div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                </ul>
+            </nav>
+            <div id="headerActions" class="header-actions">
+                <a href="index.html" class="btn-ingreso" style="background-color: var(--primary-color);">Volver</a>
+            </div>
+        </div>
+    </header>
+
+    <main id="recipeDetailContent" class="recipe-detail">
+        <!-- Content will be injected by script.js -->
+        <div class="skeleton-results">
+            <div class="skeleton-line large"></div>
+            <div class="skeleton-line medium"></div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

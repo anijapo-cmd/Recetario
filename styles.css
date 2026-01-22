@@ -1,0 +1,1098 @@
+:root {
+    /* Color Palette - Premium Dark & Neon */
+    --bg-color: #020014;
+    /* Deep dark blue/black background */
+    --card-bg: rgba(6, 4, 34, 0.8);
+    /* Slightly lighter dark blue for card */
+
+    --primary-color: #3B82F6;
+    /* Neon Blue */
+    --primary-hover: #2563EB;
+
+    --text-main: #F3F4F6;
+    /* Light gray/white for main text */
+    --text-muted: #9CA3AF;
+    /* Muted text */
+
+    --input-bg: #D1D5DB;
+    /* Light gray inputs as seen in Image 1 */
+    --input-text: #111827;
+    /* Black text inside inputs */
+    --input-border: #1E3A8A;
+    /* Dark blue border */
+
+    --border-color: #1E40AF;
+    /* Brighter border for containers */
+
+    --error-color: #EF4444;
+    --success-color: #10B981;
+
+    /* Tag Colors Palette */
+    --tag-color-1: #EFF6FF;
+    --tag-text-1: #1D4ED8;
+    --tag-color-2: #ECFDF5;
+    --tag-text-2: #047857;
+    --tag-color-3: #FEF3C7;
+    --tag-text-3: #B45309;
+    --tag-color-4: #FEE2E2;
+    --tag-text-4: #B91C1C;
+    --tag-color-5: #F3E8FF;
+    --tag-text-5: #7E22CE;
+
+    --header-bg: rgba(2, 0, 20, 0.8);
+    --text-dim: #D1D5DB;
+    --primary-shadow: rgba(59, 130, 246, 0.4);
+    --shadow-lg: 0 0 20px rgba(59, 130, 246, 0.2);
+    /* Neon glow */
+    --radius: 12px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    line-height: 1.6;
+    padding: 2rem;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.container {
+    width: 100%;
+    max-width: 800px;
+    background: var(--card-bg);
+    /* Transparent or solid dark */
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 2.5rem;
+    box-shadow: var(--shadow-lg);
+    animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.header h1 {
+    font-size: 2rem;
+    font-weight: 600;
+    color: var(--text-main);
+    margin-bottom: 2rem;
+    text-align: center;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+    position: relative;
+    border: 1px solid var(--border-color);
+    /* Matches the "boxed" grouping in Image 1 */
+    padding: 1rem;
+    border-radius: var(--radius);
+    display: flex;
+    flex-direction: row;
+    /* Horizontal layout like Image 1? No, Image 1 has labels left, inputs right. */
+    align-items: flex-start;
+    gap: 1rem;
+    background: rgba(255, 255, 255, 0.02);
+}
+
+/* Adjust for small screens or vertical stacking where needed */
+@media (max-width: 740px) {
+    .container {
+        padding: 1.5rem;
+    }
+
+    .form-group {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    /* FIX: Stack input and button on small screens */
+    .input-with-action {
+        flex-direction: column;
+    }
+
+    label {
+        margin-bottom: 0.5rem;
+    }
+
+    textarea {
+        min-width: 100%;
+        /* Full width */
+        max-width: 100%;
+        /* Prevent overflow */
+        box-sizing: border-box;
+        /* Ensure padding doesn't add to width */
+    }
+
+    /* Ensure buttons fill width on mobile for easier tapping and alignment */
+    .btn-secondary,
+    .btn-primary {
+        width: 100%;
+        margin-top: 0.5rem;
+    }
+}
+
+label {
+    min-width: 150px;
+    /* Fixed width for labels to align inputs */
+    font-weight: 500;
+    color: var(--text-main);
+    margin-bottom: 0;
+    /* Override default */
+}
+
+input[type="text"],
+input[type="number"],
+input[type="url"],
+select,
+textarea {
+    flex: 1;
+    /* Take remaining space */
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 4px;
+    /* Simpler radius on inputs */
+    font-size: 1rem;
+    font-family: inherit;
+    background-color: var(--input-bg);
+    color: var(--input-text);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: 2px solid var(--primary-color);
+}
+
+textarea {
+    resize: none;
+    min-height: 60px;
+    /* Slightly taller */
+    flex-grow: 1;
+    width: auto;
+    min-width: 400px;
+    /* Much wider minimum to ensure "largo" appearance */
+}
+
+/* Specific button styles */
+.btn-secondary {
+    padding: 0 1rem;
+    background-color: var(--primary-color);
+    /* Buttons are blue in Image 1 */
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.btn-secondary:hover {
+    background-color: var(--primary-hover);
+}
+
+.btn-primary {
+    width: auto;
+    min-width: 150px;
+    padding: 0.75rem 2rem;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: var(--radius);
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    margin: 2rem auto 0;
+    display: block;
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-hover);
+    box-shadow: 0 0 15px rgba(59, 130, 246, 0.5);
+}
+
+/* Notes textarea should be block */
+#notes {
+    min-height: 100px;
+}
+
+#instructionInput,
+#ingredientInput {
+    min-width: 300px;
+    /* Make them reasonably long as requested */
+}
+
+@media (max-width: 600px) {
+
+    #instructionInput,
+    #ingredientInput {
+        min-width: 100%;
+    }
+
+    #notes {
+        min-height: 60px;
+        /* Smaller height for notes on mobile */
+    }
+}
+
+/* Content container for inputs + lists */
+.form-control-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+/* Input with Action Button layout fixes for flex container */
+.input-with-action {
+    display: flex;
+    gap: 0.5rem;
+    width: 100%;
+}
+
+/* Custom Select Styles */
+.custom-select-wrapper {
+    position: relative;
+    user-select: none;
+    flex: 1;
+}
+
+.custom-select-trigger {
+    background-color: var(--input-bg);
+    color: var(--input-text);
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.custom-options {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: white;
+    border-radius: 4px;
+    z-index: 100;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-10px);
+    transition: all 0.2s;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+}
+
+.custom-select-wrapper.open .custom-options {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: all;
+    transform: translateY(2px);
+}
+
+.custom-option {
+    padding: 0.75rem 1rem;
+    color: #111;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #eee;
+}
+
+.custom-option:hover {
+    background-color: #f3f4f6;
+}
+
+.custom-option.selected {
+    background-color: #e5e7eb;
+    font-weight: 600;
+}
+
+.delete-option {
+    color: #EF4444;
+    font-weight: bold;
+    font-size: 1.2rem;
+    padding: 0 0.5rem;
+    border-radius: 50%;
+}
+
+.delete-option:hover {
+    background-color: #FEE2E2;
+}
+
+.arrow {
+    width: 0;
+    height: 0;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 5px solid var(--input-text);
+}
+
+/* Dynamic Lists */
+.dynamic-list {
+    width: 100%;
+    margin-top: 1rem;
+    list-style: none;
+    /* Remove default markers to use custom elegant ones */
+    padding: 0;
+}
+
+.dynamic-list li {
+    background-color: transparent;
+    border: none;
+    color: var(--text-main);
+    padding: 0.4rem 0;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    position: relative;
+}
+
+/* Ingredients Bullets (ul) */
+.ingredients-list li::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    background-color: var(--primary-color);
+    border-radius: 50%;
+    margin-right: 12px;
+    flex-shrink: 0;
+    box-shadow: 0 0 8px var(--primary-shadow);
+}
+
+/* Instructions Numbering (ol) */
+.instructions-list {
+    counter-reset: step-counter;
+}
+
+.instructions-list li {
+    counter-increment: step-counter;
+}
+
+.instructions-list li::before {
+    content: counter(step-counter);
+    width: 24px;
+    height: 24px;
+    background-color: rgba(59, 130, 246, 0.1);
+    border: 1px solid var(--primary-color);
+    color: var(--primary-color);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 600;
+    margin-right: 12px;
+    flex-shrink: 0;
+}
+
+.dynamic-list li:last-child {
+    border-bottom: none;
+}
+
+.remove-btn {
+    background: transparent;
+    border: 1px solid #EF4444;
+    /* Red border */
+    color: #EF4444;
+    /* Red cross */
+    width: 18px;
+    /* Slightly smaller for elegance */
+    height: 18px;
+    border-radius: 50%;
+    /* Circular */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 0.9rem;
+    line-height: 0;
+    padding: 0;
+    transition: all 0.2s ease;
+    margin-left: 15px;
+    /* Spacing from text */
+}
+
+.remove-btn:hover {
+    background: #EF4444;
+    color: #fff;
+}
+
+/* Tags */
+.tags-container {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 10px;
+    align-items: flex-start;
+    /* Prevent vertical stretching */
+}
+
+.tag-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: default;
+    background-color: #1E40AF;
+    color: white;
+    border: 1px solid rgba(59, 130, 246, 0.4);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    white-space: nowrap;
+    /* Don't wrap text inside tag */
+    width: fit-content;
+    /* Ensure it only takes what it needs */
+    flex: 0 0 auto;
+    /* Do not grow or shrink */
+}
+
+.tag-remove {
+    margin-left: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 1rem;
+    line-height: 1;
+}
+
+.tag-remove:hover {
+    color: #000;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* --- Home Page Specific Styles --- */
+.main-header {
+    width: 100%;
+    padding: 1.5rem 0;
+    background-color: var(--header-bg);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border-color);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+}
+
+/* Hamburger Menu */
+.hamburger {
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 30px;
+    height: 21px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    z-index: 101;
+    transition: transform 0.3s ease;
+}
+
+.hamburger.active {
+    transform: rotate(90deg);
+}
+
+.hamburger span {
+    width: 100%;
+    height: 3px;
+    background-color: var(--text-main);
+    border-radius: 10px;
+    transition: all 0.3s linear;
+}
+
+@media (max-width: 900px) {
+    .hamburger {
+        display: flex;
+    }
+
+    .main-nav {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background-color: var(--bg-color);
+        border-bottom: 1px solid var(--border-color);
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease-out;
+        z-index: 100;
+    }
+
+    .main-nav.active {
+        max-height: 500px;
+    }
+
+    .main-nav ul {
+        flex-direction: column;
+        padding: 2rem;
+        gap: 1.5rem;
+        align-items: center;
+    }
+}
+
+.logo {
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: -1px;
+}
+
+.main-nav ul {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+}
+
+.main-nav a {
+    color: var(--text-main);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 1.1rem;
+    transition: opacity 0.2s;
+}
+
+.main-nav a:hover {
+    opacity: 0.7;
+}
+
+.btn-ingreso {
+    background-color: rgba(255, 255, 255, 0.08);
+    color: var(--text-main);
+    padding: 0.75rem 1.5rem;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: background 0.2s;
+}
+
+.btn-ingreso:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+.header-actions {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    position: relative;
+}
+
+.btn-modify {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 0.75rem 1.5rem;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: background 0.2s;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-modify:hover {
+    background-color: var(--primary-hover);
+}
+
+.btn-delete {
+    background-color: #EF4444;
+    color: white;
+    padding: 0.75rem 1.5rem;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: background 0.2s;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-delete:hover {
+    background-color: #DC2626;
+}
+
+.delete-confirm-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    backdrop-filter: blur(5px);
+}
+
+.delete-confirm-box {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    padding: 2rem;
+    border-radius: var(--radius);
+    text-align: center;
+    box-shadow: var(--shadow-lg);
+    max-width: 400px;
+    width: 90%;
+}
+
+.delete-confirm-box p {
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+    color: white;
+}
+
+.delete-confirm-actions {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+}
+
+/* Home Main */
+.home-main {
+    max-width: 1200px;
+    margin: 1rem auto;
+    padding: 0 2rem;
+}
+
+/* Search Section */
+.search-section {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 4rem;
+}
+
+.search-container {
+    width: 100%;
+    max-width: 700px;
+}
+
+.search-box {
+    display: flex;
+    align-items: center;
+    background-color: var(--input-bg);
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    overflow: hidden;
+}
+
+.search-icon {
+    padding: 0 1rem;
+    color: var(--text-dim);
+    display: flex;
+    align-items: center;
+}
+
+.search-box input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    padding: 1rem 0.5rem;
+    color: var(--text-main);
+    font-family: inherit;
+    font-size: 1.1rem;
+}
+
+.search-box input:focus {
+    outline: none;
+}
+
+.search-btn {
+    background-color: rgba(255, 255, 255, 0.05);
+    border: none;
+    padding: 0 1.5rem;
+    color: var(--text-main);
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.search-btn:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Results Grid */
+.results-grid {
+    display: flex;
+    flex-flow: row wrap;
+    gap: 2rem;
+    margin-top: 1rem;
+    justify-content: center;
+    /* Centers items if they don't fill the row, often nicer with flex */
+}
+
+@media (max-width: 740px) {
+    .results-grid {
+        flex-direction: column;
+    }
+}
+
+.recipe-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    color: inherit;
+    /* Flex sizing: grow, shrink, basis */
+    flex: 1 1 280px;
+    max-width: 400px;
+    /* Prevent them from becoming too wide on large screens */
+}
+
+.recipe-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(59, 130, 246, 0.3);
+}
+
+.recipe-card-img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    background-color: #111;
+}
+
+.recipe-card-content {
+    padding: 1rem;
+}
+
+.recipe-card-title {
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+/* Detail Page Layout (Based on imagen 5.png) */
+.recipe-detail {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1rem 2rem;
+    animation: fadeIn 0.5s ease-out;
+}
+
+.detail-columns {
+    display: grid;
+    grid-template-columns: 350px 1fr;
+    gap: 4rem;
+}
+
+.detail-left {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.detail-right {
+    display: flex;
+    flex-direction: column;
+}
+
+.recipe-meta-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-bottom: 3rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 2rem;
+}
+
+.meta-item h3 {
+    color: var(--text-main);
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+}
+
+.meta-item p {
+    color: var(--text-muted);
+}
+
+.detail-box {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(59, 130, 246, 0.1);
+    border-radius: 15px;
+    padding: 2rem;
+}
+
+.detail-box h2 {
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+    color: var(--text-main);
+}
+
+.detail-notes-text {
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    padding: 1.5rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+    min-height: 100px;
+}
+
+.stars {
+    display: flex;
+    gap: 5px;
+}
+
+.star {
+    width: 20px;
+    height: 12px;
+    background-color: var(--primary-color);
+    border-radius: 2px;
+}
+
+.star.empty {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.instruction-box {
+    grid-column: 1 / -1;
+    margin-top: 2rem;
+}
+
+.detail-image-wrap {
+    text-align: right;
+}
+
+.detail-recipe-img {
+    max-width: 100%;
+    max-height: 450px;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+}
+
+@media (max-width: 900px) {
+    .detail-columns {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+}
+
+
+/* --- Specific Page Overrides --- */
+body.home-page,
+body.ingreso-page {
+    flex-direction: column;
+    padding: 0;
+    align-items: stretch;
+    justify-content: flex-start;
+}
+
+body.ingreso-page {
+    align-items: center;
+    /* Center the form container */
+    padding: 2rem;
+}
+
+body.home-page .main-header {
+    margin-bottom: 0;
+}
+
+/* --- Carousel & Media Styles --- */
+
+.media-preview-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+    gap: 0.5rem;
+    margin-top: 1rem;
+}
+
+.media-thumbnail-wrapper {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16/9;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #000;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.media-thumbnail-wrapper img,
+.media-thumbnail-wrapper video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.media-remove-btn {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    background: rgba(239, 68, 68, 0.9);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 18px;
+    height: 18px;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    line-height: 1;
+    z-index: 10;
+}
+
+/* Carousel Container */
+.carousel-container {
+    position: relative;
+    width: 100%;
+    max-width: 100%;
+    aspect-ratio: 16/9;
+    /* Enforce 16:9 ratio to prevent huge vertical expansion */
+    border-radius: 20px;
+    overflow: hidden;
+    background: #000;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+    margin-bottom: 2rem;
+}
+
+.carousel-track {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.4s ease-in-out;
+}
+
+.carousel-slide {
+    min-width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    background: #000;
+}
+
+.carousel-slide img,
+.carousel-slide video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* Fill the container, cropping if necessary, just like search results */
+    display: block;
+}
+
+.carousel-slide iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.carousel-indicators {
+    position: absolute;
+    bottom: 1rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 0.5rem;
+    z-index: 20;
+    margin: 0;
+    padding: 0;
+}
+
+.carousel-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.4);
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.carousel-dot.active {
+    background: var(--primary-color);
+    box-shadow: 0 0 10px var(--primary-shadow);
+    transform: scale(1.3);
+}
+
+@media (max-width: 768px) {
+    .carousel-container {
+        aspect-ratio: 4/3;
+        /* Taller on mobile might be better, or keep 16/9 */
+    }
+}
+
+/* Video Facade Styles */
+.video-wrapper {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+}
+
+.video-wrapper img,
+.video-wrapper video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover !important;
+    display: block;
+}
+
+.play-button {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 60px;
+    height: 60px;
+    background-color: rgba(0, 0, 0, 0.6);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid white;
+    transition: all 0.2s ease;
+    z-index: 10;
+}
+
+.play-button::after {
+    content: '';
+    display: block;
+    width: 0;
+    height: 0;
+    border-left: 20px solid white;
+    border-top: 12px solid transparent;
+    border-bottom: 12px solid transparent;
+    margin-left: 4px;
+    /* Optical adjustment */
+}
+
+.video-wrapper:hover .play-button {
+    background-color: var(--primary-color);
+    transform: translate(-50%, -50%) scale(1.1);
+    box-shadow: 0 0 20px var(--primary-shadow);
+}
